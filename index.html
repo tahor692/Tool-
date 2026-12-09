@@ -1,95 +1,45 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Free everyday calculators and business tools for Pakistan and worldwide.">
-<title>SmartTools — Free Online Calculators</title>
-<style>
-:root{--ink:#172033;--muted:#65718a;--brand:#3157d5;--brand2:#eaf0ff;--bg:#f5f7fc;--card:#fff;--line:#e5e9f2;--good:#087443;--bad:#b42318}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(120deg,#172b68,#3157d5);color:#fff;padding:22px max(18px,calc((100% - 1100px)/2))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font-weight:800;font-size:1.35rem;letter-spacing:.2px}.tag{color:#dbe4ff;font-size:.92rem}
-button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--brand);color:white;font-weight:700;cursor:pointer}
-header button{background:#fff;color:#203b9d}.wrap{max-width:1100px;margin:auto;padding:24px 18px}
-.hero{padding:20px 0 10px}.hero h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12;margin:0 0 10px}.hero p{color:#e0e7ff;max-width:650px;margin:0}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 5px 20px #1720330a}
-.card h2{font-size:1.15rem;margin:0 0 5px}.sub{color:var(--muted);font-size:.91rem;margin:0 0 16px}
-label{display:block;font-size:.9rem;font-weight:650;margin:11px 0 5px}
-input,select,textarea{width:100%;border:1px solid #cfd6e4;border-radius:9px;padding:11px;font:inherit;background:#fff;color:var(--ink)}
-input:focus,select:focus{outline:2px solid #b9c9ff;border-color:var(--brand)}
-.result{margin-top:13px;padding:12px;border-radius:10px;background:var(--brand2);font-weight:700;min-height:45px}
-.result.good{color:var(--good)}.result.bad{color:var(--bad)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.secondary{background:#edf0f7;color:#26324b}
-.note{color:var(--muted);font-size:.88rem;margin-top:20px}
-footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:24px 18px;font-size:.9rem}
-[dir=rtl] body,[dir=rtl] .card{text-align:right}[dir=rtl] input{text-align:right}
-@media(max-width:520px){.wrap{padding:18px 13px}.card{padding:16px}}
-@media print{header,.no-print,footer{display:none!important}body{background:white}.wrap{max-width:none;padding:0}.card{box-shadow:none}}
-</style>
-</head>
-<body>
-<header>
- <div class="top">
-  <div><div class="logo">✦ SmartTools</div><div class="tag" data-en="Simple tools. Clear answers." data-ur="آسان ٹولز، واضح نتائج۔">Simple tools. Clear answers.</div></div>
-  <button id="langBtn" class="no-print" type="button">اردو</button>
- </div>
- <section class="hero">
-  <h1 data-en="Free tools for everyday work" data-ur="روزمرہ کاموں کے لیے مفت ٹولز">Free tools for everyday work</h1>
-  <p data-en="Quick calculators for students, shop owners and small businesses in Pakistan and around the world." data-ur="پاکستان اور دنیا بھر کے طلبہ، دکانداروں اور چھوٹے کاروباروں کے لیے آسان کیلکولیٹر۔">Quick calculators for students, shop owners and small businesses in Pakistan and around the world.</p>
- </section>
-</header>
-<main class="wrap">
- <div class="tools">
-  <section class="card">
-   <h2 data-en="Percentage Calculator" data-ur="فیصد کیلکولیٹر">Percentage Calculator</h2>
-   <p class="sub" data-en="Find a percentage of any number." data-ur="کسی بھی عدد کا فیصد معلوم کریں۔">Find a percentage of any number.</p>
-   <label data-en="Percentage (%)" data-ur="فیصد (%)">Percentage (%)</label><input id="pct" type="number" step="any" placeholder="e.g. 15">
-   <label data-en="Number" data-ur="عدد">Number</label><input id="pctNum" type="number" step="any" placeholder="e.g. 2000">
-   <button type="button" onclick="percentage()" data-en="Calculate" data-ur="حساب کریں">Calculate</button>
-   <div id="pctOut" class="result" aria-live="polite">—</div>
-  </section>
-  <section class="card">
-   <h2 data-en="Profit / Loss Calculator" data-ur="منافع / نقصان کیلکولیٹر">Profit / Loss Calculator</h2>
-   <p class="sub" data-en="Compare your cost with your selling price." data-ur="لاگت اور فروخت کی قیمت کا موازنہ کریں۔">Compare your cost with your selling price.</p>
-   <label data-en="Cost price" data-ur="خرید / لاگت">Cost price</label><input id="cost" type="number" min="0" step="any" placeholder="e.g. 500">
-   <label data-en="Selling price" data-ur="فروخت کی قیمت">Selling price</label><input id="sell" type="number" min="0" step="any" placeholder="e.g. 650">
-   <button type="button" onclick="profit()" data-en="Calculate" data-ur="حساب کریں">Calculate</button>
-   <div id="profitOut" class="result" aria-live="polite">—</div>
-  </section>
-  <section class="card">
-   <h2 data-en="Unit Converter" data-ur="اکائی تبدیل کریں">Unit Converter</h2>
-   <p class="sub" data-en="Convert common length and weight units." data-ur="لمبائی اور وزن کی عام اکائیاں تبدیل کریں۔">Convert common length and weight units.</p>
-   <label data-en="Value" data-ur="مقدار">Value</label><input id="unitVal" type="number" step="any" placeholder="e.g. 2.5">
-   <label data-en="Conversion" data-ur="تبدیلی">Conversion</label>
-   <select id="unitType"><option value="km-mi">Kilometres → Miles</option><option value="mi-km">Miles → Kilometres</option><option value="kg-lb">Kilograms → Pounds</option><option value="lb-kg">Pounds → Kilograms</option><option value="cm-in">Centimetres → Inches</option><option value="in-cm">Inches → Centimetres</option></select>
-   <button type="button" onclick="convertUnit()" data-en="Convert" data-ur="تبدیل کریں">Convert</button>
-   <div id="unitOut" class="result" aria-live="polite">—</div>
-  </section>
-  <section class="card">
-   <h2 data-en="Simple Invoice" data-ur="سادہ رسید">Simple Invoice</h2>
-   <p class="sub" data-en="Create and print a basic customer invoice. Data stays in this browser." data-ur="سادہ کسٹمر رسید بنائیں اور پرنٹ کریں۔ ڈیٹا اسی براؤزر میں رہتا ہے۔">Create and print a basic customer invoice. Data stays in this browser.</p>
-   <label data-en="Business name" data-ur="کاروبار کا نام">Business name</label><input id="biz" placeholder="Your business">
-   <label data-en="Customer name" data-ur="کسٹمر کا نام">Customer name</label><input id="customer" placeholder="Customer">
-   <label data-en="Description" data-ur="تفصیل">Description</label><input id="desc" placeholder="Service or item">
-   <label data-en="Amount" data-ur="رقم">Amount</label><input id="amount" type="number" min="0" step="any" placeholder="e.g. 1200">
-   <div class="actions"><button type="button" onclick="makeInvoice()" data-en="Preview invoice" data-ur="رسید دیکھیں">Preview invoice</button><button class="secondary" type="button" onclick="window.print()" data-en="Print" data-ur="پرنٹ">Print</button></div>
-   <div id="invoiceOut" class="result" aria-live="polite">—</div>
-  </section>
- </div>
- <p class="note" data-en="Privacy note: this starter version does not send your entries to a server. Do not enter sensitive personal or payment information. For production use, add secure hosting, privacy terms, backups and testing." data-ur="رازداری: اس ابتدائی ورژن میں آپ کی درج کردہ معلومات کسی سرور کو نہیں بھیجی جاتیں۔ حساس ذاتی یا ادائیگی کی معلومات درج نہ کریں۔ عوامی استعمال سے پہلے محفوظ ہوسٹنگ، پرائیویسی شرائط، بیک اپ اور ٹیسٹنگ شامل کریں۔">Privacy note: this starter version does not send your entries to a server. Do not enter sensitive personal or payment information. For production use, add secure hosting, privacy terms, backups and testing.</p>
-</main>
-<footer>© <span id="year"></span> SmartTools · <span data-en="Free starter project" data-ur="مفت ابتدائی پروجیکٹ">Free starter project</span></footer>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartTools — 20 Free Online Tools</title><meta name="description" content="20 free online calculators and practical browser tools for Pakistan and worldwide."><meta name="robots" content="index,follow"><meta name="theme-color" content="#2447c6"><link rel="canonical" href="https://tahor692.github.io/Tool-/"><meta property="og:title" content="SmartTools — 20 Free Online Tools"><meta property="og:description" content="Free practical calculators and browser tools."><style>
+:root{--blue:#3158d8;--ink:#172033;--muted:#66718a;--bg:#f4f6fb;--line:#e3e8f2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}header{background:linear-gradient(125deg,#14234a,#3158d8);color:white;padding:24px max(16px,calc((100% - 1100px)/2)) 34px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:850;font-size:1.5rem}.tag{color:#dbe4ff}.hero{padding:25px 0 10px}.hero h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:0 0 12px}.hero p{color:#e0e7ff;max-width:700px}.wrap{max-width:1100px;margin:auto;padding:22px 16px}.toolbar{display:flex;gap:12px;margin-bottom:16px}.toolbar input{flex:1}input,select,textarea{width:100%;border:1px solid #cbd4e5;border-radius:9px;padding:10px;font:inherit;background:#fff;color:var(--ink)}label{display:block;font-weight:700;font-size:.88rem;margin:10px 0 5px}button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer;font:inherit}.lang{background:white;color:#203b9d}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}.card,.info{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 8px 28px #14234a0c}.card h2{font-size:1.05rem;margin:0 0 4px}.desc,.small{color:var(--muted);font-size:.87rem}.result{margin-top:10px;background:#edf2ff;border-radius:9px;padding:10px;min-height:40px;overflow-wrap:anywhere}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.secondary{background:#edf0f7;color:#26324b}.info{margin-top:18px}.info h2{margin:0 0 6px}footer{margin-top:25px;background:#111d3c;color:#d8def0;text-align:center;padding:24px}footer a{color:white;margin:0 8px}.hidden{display:none!important}[dir=rtl]body{text-align:right}@media(max-width:520px){header{padding-left:16px;padding-right:16px}.wrap{padding:16px 12px}}@media print{header,.toolbar,footer,.no-print{display:none}body{background:white}}
+</style></head><body><header><div class="top"><div><div class="brand">✦ SmartTools</div><div class="tag" data-en="Simple tools. Clear answers." data-ur="آسان ٹولز، واضح نتائج۔">Simple tools. Clear answers.</div></div><button class="lang" id="lang">اردو</button></div><section class="hero"><h1 data-en="20 free tools for everyday work" data-ur="روزمرہ کاموں کے لیے 20 مفت ٹولز">20 free tools for everyday work</h1><p data-en="Practical calculators and handy tools for students, shop owners and small businesses in Pakistan and worldwide." data-ur="پاکستان اور دنیا بھر کے طلبہ، دکانداروں اور چھوٹے کاروباروں کے لیے مفید کیلکولیٹر اور ٹولز۔">Practical calculators and handy tools for students, shop owners and small businesses in Pakistan and worldwide.</p></section></header>
+<main class="wrap"><div class="toolbar"><input id="search" placeholder="Search tools… / ٹول تلاش کریں"><span id="count">20 tools</span></div><div class="grid" id="grid">
+<section class="card tool" data-key="percentage فیصد"><h2>1. Percentage Calculator</h2><p class="desc">Find a percentage of a number.</p><label>Percentage %</label><input id="p" type="number"><label>Number</label><input id="pn" type="number"><button onclick="calc('po',v('p')*v('pn')/100)">Calculate</button><div class="result" id="po">—</div></section>
+<section class="card tool" data-key="profit loss منافع نقصان"><h2>2. Profit / Loss</h2><label>Cost</label><input id="cost" type="number"><label>Selling price</label><input id="sell" type="number"><button onclick="pl()">Calculate</button><div class="result" id="plo">—</div></section>
+<section class="card tool" data-key="unit converter length weight temperature"><h2>3. Unit Converter</h2><label>Value</label><input id="uv" type="number"><select id="ut"><option value=".621371">km to miles</option><option value="1.609344">miles to km</option><option value="2.204623">kg to lb</option><option value=".453592">lb to kg</option><option value=".393701">cm to inches</option><option value="2.54">inches to cm</option></select><button onclick="calc('uo',v('uv')*v('ut'))">Convert</button><div class="result" id="uo">—</div></section>
+<section class="card tool" data-key="invoice receipt رسید"><h2>4. Invoice Generator</h2><label>Business</label><input id="biz"><label>Customer</label><input id="cust"><label>Item / service</label><input id="item"><label>Amount</label><input id="amt" type="number"><button onclick="inv()">Preview invoice</button><button class="secondary" onclick="print()">Print</button><div class="result" id="io">—</div></section>
+<section class="card tool" data-key="discount sale"><h2>5. Discount Calculator</h2><label>Original price</label><input id="price" type="number"><label>Discount %</label><input id="disc" type="number"><button onclick="calc('do',v('price')*(1-v('disc')/100))">Sale price</button><div class="result" id="do">—</div></section>
+<section class="card tool" data-key="gst tax"><h2>6. Tax / GST Calculator</h2><label>Amount before tax</label><input id="taxa" type="number"><label>Tax rate %</label><input id="taxr" type="number"><button onclick="calc('to',v('taxa')*(1+v('taxr')/100))">Total with tax</button><div class="result" id="to">—</div><p class="small">Enter the applicable rate yourself; no rate is assumed.</p></section>
+<section class="card tool" data-key="tip bill split"><h2>7. Tip & Bill Split</h2><label>Bill</label><input id="bill" type="number"><label>Tip %</label><input id="tip" type="number" value="10"><label>People</label><input id="people" type="number" value="1"><button onclick="calc('tio',(v('bill')*(1+v('tip')/100))/v('people'))">Per person</button><div class="result" id="tio">—</div></section>
+<section class="card tool" data-key="word counter الفاظ"><h2>8. Word Counter</h2><label>Text</label><textarea id="words" oninput="wc()"></textarea><div class="result" id="wco">0 words</div></section>
+<section class="card tool" data-key="character counter حروف"><h2>9. Character Counter</h2><label>Text</label><textarea id="chars" oninput="cc()"></textarea><div class="result" id="cco">0 characters</div></section>
+<section class="card tool" data-key="case converter uppercase lowercase"><h2>10. Text Case Converter</h2><label>Text</label><textarea id="casein"></textarea><div class="actions"><button onclick="caseout('upper')">UPPERCASE</button><button class="secondary" onclick="caseout('lower')">lowercase</button><button class="secondary" onclick="caseout('title')">Title Case</button></div><textarea id="caseout"></textarea></section>
+<section class="card tool" data-key="age calculator عمر"><h2>11. Age Calculator</h2><label>Date of birth</label><input id="dob" type="date"><button onclick="age()">Calculate</button><div class="result" id="ao">—</div></section>
+<section class="card tool" data-key="date difference days"><h2>12. Date Difference</h2><label>Start date</label><input id="ds" type="date"><label>End date</label><input id="de" type="date"><button onclick="dateDiff()">Calculate days</button><div class="result" id="ddo">—</div></section>
+<section class="card tool" data-key="average mean اوسط"><h2>13. Average Calculator</h2><label>Numbers separated by commas</label><textarea id="av" placeholder="10, 20, 30"></textarea><button onclick="average()">Calculate</button><div class="result" id="avo">—</div></section>
+<section class="card tool" data-key="ratio simplifier تناسب"><h2>14. Ratio Simplifier</h2><label>First number</label><input id="ra" type="number"><label>Second number</label><input id="rb" type="number"><button onclick="ratio()">Simplify</button><div class="result" id="rao">—</div></section>
+<section class="card tool" data-key="area rectangle رقبہ"><h2>15. Rectangle Area</h2><label>Length</label><input id="len" type="number"><label>Width</label><input id="wid" type="number"><button onclick="calc('aro',v('len')*v('wid'))">Calculate area</button><div class="result" id="aro">—</div></section>
+<section class="card tool" data-key="speed converter kmh mph"><h2>16. Speed Converter</h2><label>Speed</label><input id="speed" type="number"><select id="speedf"><option value=".621371">km/h to mph</option><option value="1.609344">mph to km/h</option></select><button onclick="calc('spo',v('speed')*v('speedf'))">Convert</button><div class="result" id="spo">—</div></section>
+<section class="card tool" data-key="data size kb mb gb"><h2>17. Data Size Converter</h2><label>Value</label><input id="data" type="number"><select id="dataf"><option value=".001">KB to MB</option><option value="1000">MB to KB</option><option value=".001">MB to GB</option><option value="1000">GB to MB</option></select><button onclick="calc('datao',v('data')*v('dataf'))">Convert</button><div class="result" id="datao">—</div></section>
+<section class="card tool" data-key="random number generator"><h2>18. Random Number Generator</h2><label>Minimum</label><input id="min" type="number" value="1"><label>Maximum</label><input id="max" type="number" value="100"><button onclick="randomN()">Generate</button><div class="result" id="rno">—</div></section>
+<section class="card tool" data-key="text reverse"><h2>19. Text Reverser</h2><label>Text</label><textarea id="rev"></textarea><button onclick="$('revo').value=Array.from($('rev').value).reverse().join('')">Reverse</button><textarea id="revo"></textarea></section>
+<section class="card tool" data-key="image compressor photo jpg png"><h2>20. Image Compressor</h2><p class="desc">Compress locally in your browser. Image is not uploaded.</p><label>Select image</label><input id="image" type="file" accept="image/*"><label>Quality</label><input id="quality" type="range" min="20" max="95" value="75"><button onclick="compress()">Compress</button><div class="result" id="imgo">—</div><a id="download" class="btn hidden" download="compressed.jpg">Download</a></section>
+</div>
+<section class="info" id="about"><h2>About SmartTools</h2><p>Free browser-based utilities for everyday calculations and tasks. Tools run on your device where possible.</p></section>
+<section class="info" id="privacy"><h2>Privacy Policy</h2><p>This starter site has no user accounts or server database. Calculator entries remain in your browser. Image compression is performed locally. Do not enter passwords or sensitive financial details.</p></section>
+<section class="info" id="contact"><h2>Contact</h2><p>For feedback, use the website owner's GitHub repository. Add a real monitored email address before public promotion.</p></section>
+<p class="small">Disclaimer: Results are estimates for general use. Independently verify important financial, tax, legal or business calculations.</p></main><footer>© <span id="year"></span> SmartTools · <a href="#about">About</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></footer>
 <script>
-const $=id=>document.getElementById(id);
-const fmt=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
-function percentage(){let p=Number($('pct').value),n=Number($('pctNum').value);$('pctOut').textContent=($('pct').value===''||$('pctNum').value==='')?'Please enter both values.':fmt(n*p/100);}
-function profit(){let c=Number($('cost').value),s=Number($('sell').value);if($('cost').value===''||$('sell').value===''||c<0||s<0){$('profitOut').textContent='Enter valid non-negative values.';return;}let d=s-c; $('profitOut').textContent=(d>=0?'Profit: ':'Loss: ')+fmt(Math.abs(d))+' ('+(c===0?'—':fmt(Math.abs(d)/c*100)+'%')+')';$('profitOut').className='result '+(d>=0?'good':'bad');}
-function convertUnit(){let v=Number($('unitVal').value);if($('unitVal').value===''){$('unitOut').textContent='Enter a value.';return;}let map={'km-mi':[.621371,'miles'],'mi-km':[1.60934,'km'],'kg-lb':[2.20462,'lb'],'lb-kg':[.453592,'kg'],'cm-in':[.393701,'inches'],'in-cm':[2.54,'cm']};let [factor,label]=map[$('unitType').value];$('unitOut').textContent=fmt(v*factor)+' '+label;}
-function makeInvoice(){let biz=$('biz').value.trim()||'Business',customer=$('customer').value.trim()||'Customer',desc=$('desc').value.trim()||'Item / service',amount=$('amount').value;if(amount===''||Number(amount)<0){$('invoiceOut').textContent='Enter a valid amount.';return;}$('invoiceOut').innerHTML='<strong>'+esc(biz)+'</strong><br>Customer: '+esc(customer)+'<br>'+esc(desc)+'<br><strong>Total: '+fmt(Number(amount))+'</strong>';}
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-$('year').textContent=new Date().getFullYear();
-let ur=false;$('langBtn').addEventListener('click',()=>{ur=!ur;document.documentElement.lang=ur?'ur':'en';document.documentElement.dir=ur?'rtl':'ltr';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=ur?el.dataset.ur:el.dataset.en);$('langBtn').textContent=ur?'English':'اردو';});
-</script>
-</body></html>
+const $=id=>document.getElementById(id),v=id=>Number($(id).value),f=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:3});function calc(id,n){$(id).textContent=Number.isFinite(n)?f(n):'Enter valid values.'}
+function pl(){let d=v('sell')-v('cost');$('plo').textContent=(d>=0?'Profit: ':'Loss: ')+f(Math.abs(d))}
+function inv(){let e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));$('io').innerHTML='<b>'+e($('biz').value||'Business')+'</b><br>Customer: '+e($('cust').value||'Customer')+'<br>'+e($('item').value||'Item')+'<br><b>Total: '+f(v('amt'))+'</b>'}
+function wc(){$('wco').textContent=($('words').value.trim()? $('words').value.trim().split(/\s+/).length:0)+' words'}function cc(){$('cco').textContent=$('chars').value.length+' characters · '+$('chars').value.replace(/\s/g,'').length+' without spaces'}
+function caseout(t){let s=$('casein').value;$('caseout').value=t==='upper'?s.toUpperCase():t==='lower'?s.toLowerCase():s.toLowerCase().replace(/\b\w/g,x=>x.toUpperCase())}
+function age(){let d=new Date($('dob').value+'T00:00:00'),n=new Date();if(!$('dob').value||d>n){$('ao').textContent='Choose a valid past date.';return}let y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth();if(m<0||(m===0&&n.getDate()<d.getDate()))y--;$('ao').textContent=y+' years'}
+function dateDiff(){let a=new Date($('ds').value+'T00:00:00Z'),b=new Date($('de').value+'T00:00:00Z');$('ddo').textContent=$('ds').value&&$('de').value?Math.abs((b-a)/86400000)+' days':'Select both dates'}
+function average(){let a=$('av').value.split(',').map(Number);$('avo').textContent=a.length&&a.every(Number.isFinite)?'Average: '+f(a.reduce((x,y)=>x+y,0)/a.length):'Enter comma-separated numbers'}
+function gcd(a,b){return b?gcd(b,a%b):a}function ratio(){let a=v('ra'),b=v('rb');$('rao').textContent=Number.isInteger(a)&&Number.isInteger(b)&&(a||b)?(a/gcd(a,b))+' : '+(b/gcd(a,b)):'Enter whole numbers, not both zero'}
+function randomN(){let a=v('min'),b=v('max');$('rno').textContent=Number.isInteger(a)&&Number.isInteger(b)&&a<=b?Math.floor(Math.random()*(b-a+1))+a:'Check minimum and maximum'}
+function compress(){let file=$('image').files[0];if(!file){$('imgo').textContent='Choose an image';return}let r=new FileReader();r.onload=e=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);c.toBlob(b=>{if(!b){$('imgo').textContent='Could not compress this image';return}let u=URL.createObjectURL(b);$('download').href=u;$('download').classList.remove('hidden');$('imgo').textContent='Original '+f(file.size/1024)+' KB · Compressed '+f(b.size/1024)+' KB'},'image/jpeg',v('quality')/100)};im.src=e.target.result};r.readAsDataURL(file)}
+$('year').textContent=new Date().getFullYear();$('search').addEventListener('input',()=>{let q=$('search').value.toLowerCase(),n=0;document.querySelectorAll('.tool').forEach(x=>{let ok=(x.dataset.key+' '+x.innerText).toLowerCase().includes(q);x.classList.toggle('hidden',!ok);if(ok)n++});$('count').textContent=n+' tools'});
+let ur=false;$('lang').onclick=()=>{ur=!ur;document.documentElement.lang=ur?'ur':'en';document.documentElement.dir=ur?'rtl':'ltr';document.querySelectorAll('[data-en]').forEach(x=>x.textContent=ur?x.dataset.ur:x.dataset.en);$('lang').textContent=ur?'English':'اردو'};
+</script></body></html>

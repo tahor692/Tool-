@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tahor692.github.io/Tool-/sitemap.xml
